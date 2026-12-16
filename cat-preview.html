@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三花貓路線測試</title>
+</head>
+<body>
+  <main>
+    <h1 id="title">載入中…</h1>
+    <p id="story"></p>
+    <p id="score"></p>
+    <div id="choices"></div>
+  </main>
+
+  <script>
+    const title = document.querySelector("#title");
+    const story = document.querySelector("#story");
+    const score = document.querySelector("#score");
+    const choices = document.querySelector("#choices");
+
+    async function start() {
+      const response = await fetch("./data/cat.json");
+      if (!response.ok) throw new Error("找不到 data/cat.json");
+
+      const game = await response.json();
+
+      function showScene(id) {
+        const scene = game.scenes[id];
+        if (scene.randomNext) {
+          const index = Math.floor(Math.random() * scene.randomNext.length);
+          showScene(scene.randomNext[index]);
+          return;
+        }
+
+        title.textContent = scene.title;
+        story.textContent = scene.text ?? "";
+        score.textContent = typeof scene.score === "number"
+          ? `幸福指數 ${scene.score} 分`
+          : "";
+        choices.replaceChildren();
+
+        const buttons = scene.choices ?? [
+          { label: "再玩一次", next: game.start }
+        ];
+
+        for (const choice of buttons) {
+          const button = document.createElement("button");
+          button.textContent = choice.label;
+          button.addEventListener("click", () => showScene(choice.next));
+          choices.append(button);
+        }
+      }
+
+      showScene(game.start);
+    }
+
+    start().catch(error => {
+      title.textContent = "載入失敗";
+      story.textContent = error.message;
+    });
+  </script>
+</body>
+</html>
