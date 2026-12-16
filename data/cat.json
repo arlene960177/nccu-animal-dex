@@ -1,0 +1,65 @@
+{
+  "start": "cat-start",
+  "scenes": {
+    "cat-start": {
+      "title": "你是一隻三花母貓",
+      "text": "你曾經有個家，後來被留在景美溪附近。",
+      "choices": [{ "label": "繼續", "next": "cat-meet" }]
+    },
+    "cat-meet": {
+      "title": "你遇見了其他貓",
+      "choices": [
+        { "label": "跟另一隻貓學習獵捕", "next": "cat-hunt" },
+        { "label": "跟另一隻貓同行", "next": "cat-travel" }
+      ]
+    },
+    "cat-hunt": {
+      "title": "你學會了獵捕",
+      "choices": [{ "label": "繼續", "next": "cat-location" }]
+    },
+    "cat-travel": {
+      "title": "你們沿著景美溪一起走",
+      "choices": [{ "label": "繼續", "next": "cat-location" }]
+    },
+    "cat-location": {
+      "title": "你要往哪裡走？",
+      "choices": [
+        { "label": "留在山上", "next": "cat-uphill" },
+        { "label": "往山下走", "next": "cat-downhill" }
+      ]
+    },
+    "cat-uphill": {
+      "randomNext": ["cat-star", "cat-kittens"]
+    },
+    "cat-downhill": {
+      "randomNext": ["cat-tnr", "cat-death"]
+    },
+    "cat-tnr": {
+      "title": "你受傷後被捕，接受了 TNR",
+      "choices": [
+        { "label": "右轉", "next": "cat-campus" },
+        { "label": "左轉", "next": "cat-adopted" }
+      ]
+    },
+    "cat-star": {
+      "title": "你成了校園明星",
+      "score": 3
+    },
+    "cat-kittens": {
+      "title": "你和同伴一起生活，也反覆懷孕",
+      "score": 1
+    },
+    "cat-death": {
+      "title": "你在山下遭野狗咬死",
+      "score": null
+    },
+    "cat-campus": {
+      "title": "你回到政大繼續生活",
+      "score": 4
+    },
+    "cat-adopted": {
+      "title": "你被領養，成了一隻家貓",
+      "score": 5
+    }
+  }
+}

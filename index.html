@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>政大動物圖鑑 · NCCU Animal Dex</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="illustration.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="landing">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink">
+        <feTurbulence type="fractalNoise" baseFrequency=".085 .13" numOctaves="3" seed="15" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <header>
+    <button class="plain" id="back" hidden>回首頁</button>
+    <button class="plain" id="help">遊戲說明</button>
+  </header>
+  <main>
+    <section id="home">
+      <h1 tabindex="-1">這一次，你會是誰？</h1>
+      <div id="cover"></div>
+      <button class="primary forward" id="start">翻開我的故事</button>
+      <button class="plain" id="book">
+        <svg viewBox="0 0 32 26" width="29" aria-hidden="true">
+          <path d="M16 6Q9 1 2 4L3 22Q9 20 16 24Q24 20 30 22L29 4Q23 2 16 6V23M6 9L11 10M6 13L11 14M21 9L25 8"/>
+        </svg>結局圖鑑
+      </button>
+    </section>
+    <section id="play" hidden>
+      <div class="picture"></div>
+      <article>
+        <small id="chapter"></small>
+        <h1 id="title" tabindex="-1"></h1>
+        <p id="story"></p>
+        <strong id="score"></strong>
+        <div id="choices"></div>
+      </article>
+    </section>
+    <section id="album" hidden>
+      <h1 tabindex="-1">結局圖鑑</h1>
+      <p id="count"></p>
+      <div id="pages"></div>
+      <button class="primary forward" id="again">回到首頁</button>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+  <dialog aria-labelledby="guide" id="instructions">
+    <form method="dialog">
+      <h2 id="guide">遊戲說明</h2>
+      <p>翻開故事，你有同樣的機會成為三花貓、流浪犬，或是後山的野生動物。若抽到野生動物，還會隨機決定你的物種。</p>
+      <p>按「繼續」往下讀，遇到岔路就選擇行動。有些遭遇由機會決定，部分結局會顯示幸福指數。</p>
+      <p>每次走到結局，插畫就會收進這台裝置的瀏覽器圖鑑。按「再玩一次」會回到首頁，再按「翻開我的故事」才會重新抽取身分。</p>
+      <p>故事包含棄養、受傷與死亡情節。</p>
+      <button class="primary">知道了</button>
+    </form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <form method="dialog">
+      <div class="picture"></div>
+      <small></small>
+      <h2 id="detailTitle"></h2>
+      <p></p>
+      <button>回到圖鑑</button>
+    </form>
+  </dialog>
+</body>
+</html>
