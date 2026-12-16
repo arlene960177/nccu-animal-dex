@@ -1,0 +1,93 @@
+{
+  "start": "dog-start",
+  "scenes": {
+    "dog-start": {
+      "randomNext": ["dog-born-stray", "dog-lost"]
+    },
+    "dog-born-stray": {
+      "title": "你出生在流浪狗群裡",
+      "text": "你比其他狗瘦小，找到的食物常被搶走。",
+      "choices": [{ "label": "繼續", "next": "dog-choice" }]
+    },
+    "dog-lost": {
+      "title": "你和主人走散了",
+      "text": "散步時，一輛車嚇得你拔腿就跑。等你停下來，已經找不到主人了。",
+      "choices": [{ "label": "繼續", "next": "dog-choice" }]
+    },
+    "dog-choice": {
+      "title": "肚子餓了，你要怎麼找食物？",
+      "choices": [
+        { "label": "學著自己獵捕", "next": "dog-hunt" },
+        { "label": "到景美溪沿岸翻垃圾桶", "next": "dog-food" }
+      ]
+    },
+    "dog-hunt": {
+      "title": "你開始在校園附近獵捕野生動物",
+      "text": "有時能找到食物，有時你還是餓著肚子。你得找個地方落腳。",
+      "choices": [{ "label": "繼續", "next": "dog-location" }]
+    },
+    "dog-food": {
+      "title": "你吃了垃圾桶裡的雞腿",
+      "text": "沒過多久，你就不舒服到站不起來。",
+      "choices": [{ "label": "繼續", "next": "dog-food-outcome" }]
+    },
+    "dog-food-outcome": {
+      "randomNext": ["dog-adopted", "dog-poisoned"]
+    },
+    "dog-location": {
+      "title": "你要去哪裡？",
+      "choices": [
+        { "label": "待在山上", "next": "dog-tnr" },
+        { "label": "待在山下", "next": "dog-downhill" },
+        { "label": "待在景美溪", "next": "dog-river" }
+      ]
+    },
+    "dog-tnr": {
+      "title": "你在山上向人討食",
+      "text": "後來有人把你帶走絕育，再讓你回到原本活動的地方。",
+      "choices": [{ "label": "繼續", "next": "dog-campus-outcome" }]
+    },
+    "dog-downhill": {
+      "randomNext": ["dog-chased", "dog-campus-outcome"]
+    },
+    "dog-chased": {
+      "title": "有人朝你丟石頭，把你趕走",
+      "text": "你得重新找個地方落腳。",
+      "choices": [{ "label": "重新選地點", "next": "dog-location" }]
+    },
+    "dog-river": {
+      "randomNext": ["dog-puppies", "dog-pack"]
+    },
+    "dog-campus-outcome": {
+      "randomNext": ["dog-survive", "dog-campus-star"]
+    },
+    "dog-adopted": {
+      "title": "你被救起，後來有了新家",
+      "score": 6
+    },
+    "dog-poisoned": {
+      "title": "你沒能撐過這次食物中毒",
+      "score": 1
+    },
+    "dog-puppies": {
+      "title": "你在景美溪生下小狗",
+      "text": "小狗有的死去，有的離開。你仍得繼續在溪邊找食物。",
+      "score": 1
+    },
+    "dog-pack": {
+      "title": "你加入了附近的狗群",
+      "text": "狗群咬傷人後，你被捕獲，最後遭到安樂死。",
+      "score": 2
+    },
+    "dog-survive": {
+      "title": "你繼續在校園附近生活",
+      "text": "每天你還是要自己找食物和可以休息的地方。",
+      "score": 4
+    },
+    "dog-campus-star": {
+      "title": "你成了政大的校園明星",
+      "text": "經過的人認得你，有時還會停下來叫你的名字。",
+      "score": 4
+    }
+  }
+}

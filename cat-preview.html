@@ -20,8 +20,16 @@
     const choices = document.querySelector("#choices");
 
     async function start() {
-      const response = await fetch("./data/cat.json");
-      if (!response.ok) throw new Error("找不到 data/cat.json");
+      const params = new URLSearchParams(window.location.search);
+      const route = params.get("route");
+      const files = {
+        cat: "cat.json",
+        wildlife: "wildlife.json",
+        dog: "dog.json"
+      };
+      const file = Object.hasOwn(files, route) ? files[route] : files.cat;
+      const response = await fetch(`./data/${file}`);
+      if (!response.ok) throw new Error(`找不到 data/${file}`);
 
       const game = await response.json();
 

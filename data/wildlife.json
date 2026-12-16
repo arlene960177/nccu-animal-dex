@@ -1,0 +1,86 @@
+{
+  "start": "wildlife-start",
+  "scenes": {
+    "wildlife-start": {
+      "randomNext": [
+        "wildlife-squirrel",
+        "wildlife-pangolin",
+        "wildlife-magpie",
+        "wildlife-civet",
+        "wildlife-muntjac",
+        "wildlife-flying-squirrel",
+        "wildlife-eagle"
+      ]
+    },
+    "wildlife-squirrel": {
+      "title": "你是一隻赤腹松鼠",
+      "text": "你住在政大後山。今天，你沿著樹枝出門找食物。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-pangolin": {
+      "title": "你是一隻穿山甲",
+      "text": "天暗了，你從藏身處探出頭，沿著山坡出發。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-magpie": {
+      "title": "你是一隻台灣藍鵲",
+      "text": "你停在後山步道旁的樹梢，看著底下的人走過。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-civet": {
+      "title": "你是一隻白鼻心",
+      "text": "校園的燈一盞盞亮起，你穿過樹影，往坡下走。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-muntjac": {
+      "title": "你是一隻山羌",
+      "text": "你從林子裡探出頭，聽見步道上傳來腳步聲。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-flying-squirrel": {
+      "title": "你是一隻大赤鼯鼠",
+      "text": "夜裡，你從枝頭躍出，滑向山坡另一側的樹。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-eagle": {
+      "title": "你是一隻大冠鷲",
+      "text": "你在山坡上空盤旋，從高處看見校園和景美溪。",
+      "choices": [{ "label": "繼續", "next": "wildlife-event" }]
+    },
+    "wildlife-event": {
+      "randomNext": ["wildlife-bitten", "wildlife-food", "wildlife-move"]
+    },
+    "wildlife-bitten": {
+      "title": "你被流浪貓咬傷了",
+      "text": "你逃到隱蔽的地方，停下來休息。",
+      "choices": [{ "label": "繼續", "next": "wildlife-ending" }]
+    },
+    "wildlife-food": {
+      "title": "你遇到其他動物在搶食",
+      "text": "你離開原本覓食的地方，打算到別處找吃的。",
+      "choices": [{ "label": "繼續", "next": "wildlife-ending" }]
+    },
+    "wildlife-move": {
+      "title": "你熟悉的棲地被犬貓占據",
+      "text": "你離開原本活動的地方，到政大校園外找新的住處。",
+      "choices": [{ "label": "繼續", "next": "wildlife-ending" }]
+    },
+    "wildlife-ending": {
+      "randomNext": ["wildlife-family", "wildlife-long-life", "wildlife-death"]
+    },
+    "wildlife-family": {
+      "title": "你找到伴侶，順利繁衍後代",
+      "score": null
+    },
+    "wildlife-long-life": {
+      "title": "你活過了平均壽命",
+      "text": "直到年老，你還能在熟悉的地方活動。",
+      "score": null
+    },
+    "wildlife-death": {
+      "title": "你被流浪狗追上了",
+      "text": "你沒能逃過這次追逐。",
+      "score": null
+    }
+  }
+}
