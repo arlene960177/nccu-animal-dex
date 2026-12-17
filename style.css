@@ -89,6 +89,7 @@ article {padding:12px}
 .score-tag {display:flex; align-items:center; gap:4px; padding-inline:7px}
 .score-tag svg {width:14px; height:14px}
 .grid .card {padding-top:36px}
+.grid .card:not(.current)::before {border-color:#232323}
 #notice:not(:empty) {text-align:center; margin:25px auto}
 dialog {width:min(90%,480px); padding:27px; color:#232323; background:var(--paper); border:2px solid; border-radius:26px; font-size:18px}
 dialog::backdrop {background:#161e3977}
@@ -110,3 +111,41 @@ body.landing {background:var(--blue); color:var(--paper)}
 #start {color:var(--blue); font-weight:bold}
 #start::before {background:var(--paper); border-color:var(--paper)}
 .landing button:focus-visible {outline-color:var(--paper)}
+.welcome {letter-spacing:.25em; margin-bottom:10px}
+#detail {
+  width:min(97%,760px); max-width:none; border:0; padding:10px 6px;
+  background:transparent; font-size:clamp(15px,4vw,20px);
+}
+#detail::backdrop {background:#10172dbc}
+.badge,.school,.student .picture,#detailTitle {position:relative; isolation:isolate}
+.badge::before,.school::before,.student .picture::before,#detailTitle::before {
+  content:""; position:absolute; inset:0; z-index:-1; filter:url(#ink);
+}
+.badge {text-align:left}
+.badge::before {
+  background:var(--paper); border:3px solid; border-radius:23px 21px 26px 20px;
+}
+.school {
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding:12px 4% 9px; font-size:1.25em; letter-spacing:.035em; font-weight:bold;
+}
+.school span[lang] {margin-left:.25em; font-size:.85em}
+.school>span:last-child {font-size:.82em}
+.school::before {border-bottom:2px solid}
+.student {display:grid; grid-template-columns:49% 1fr; gap:4%; align-items:center; padding:5.7% 3.6%}
+.student-photo {min-width:0}
+.student .picture {display:grid; place-items:center; overflow:hidden; width:100%; aspect-ratio:1; flex:none}
+.student .picture::before {border:2px solid; border-radius:5px 8px 4px 6px; inset:2px}
+.student .picture svg {width:107%; min-height:100%; max-width:none; justify-self:center}
+.fields {line-height:1.45; padding:5px 0}
+.fields b {font-size:1.3em; color:var(--blue)}
+#studentScore {color:var(--blue)}
+#detailTitle {outline:none; font-size:1.05em; padding-top:.55em; margin-top:.55em}
+#detailTitle::before {border-top:1.5px solid}
+#detail p {font-size:.94em; margin:.35em 0 0}
+#detail button {color:white; width:auto; margin:18px auto 0}
+@media(max-width:520px){
+  #detail {font-size:clamp(14px,3.8vw,17px)}
+  .student {gap:3%; padding:6% 3.5%}
+  .school {font-size:1.12em}
+}

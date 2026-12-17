@@ -4,46 +4,81 @@
     "cat-start": {
       "title": "你是一隻三花母貓",
       "text": "你曾經有個家，後來被留在景美溪附近。",
-      "choices": [{ "label": "繼續", "next": "cat-meet" }]
+      "choices": [
+        {
+          "label": "繼續",
+          "next": "cat-meet"
+        }
+      ]
     },
     "cat-meet": {
       "title": "你遇見了其他貓",
       "choices": [
-        { "label": "跟另一隻貓學習獵捕", "next": "cat-hunt" },
-        { "label": "跟另一隻貓同行", "next": "cat-travel" }
+        {
+          "label": "跟另一隻貓學習獵捕",
+          "next": "cat-hunt"
+        },
+        {
+          "label": "跟另一隻貓同行",
+          "next": "cat-travel"
+        }
       ]
     },
     "cat-hunt": {
       "title": "你學會了獵捕",
-      "choices": [{ "label": "繼續", "next": "cat-location" }]
+      "choices": [
+        {
+          "label": "繼續",
+          "next": "cat-location"
+        }
+      ]
     },
     "cat-travel": {
       "title": "你們沿著景美溪一起走",
-      "choices": [{ "label": "繼續", "next": "cat-location" }]
+      "choices": [
+        {
+          "label": "繼續",
+          "next": "cat-location"
+        }
+      ]
     },
     "cat-location": {
       "title": "你要往哪裡走？",
       "choices": [
-        { "label": "留在山上", "next": "cat-uphill" },
-        { "label": "往山下走", "next": "cat-downhill" }
+        {
+          "label": "留在山上",
+          "next": "cat-uphill"
+        },
+        {
+          "label": "往山下走",
+          "next": "cat-downhill"
+        }
       ]
     },
     "cat-uphill": {
-      "randomNext": ["cat-star", "cat-kittens"]
+      "randomNext": [
+        "cat-star",
+        "cat-kittens"
+      ]
     },
     "cat-downhill": {
-      "randomNext": ["cat-tnr", "cat-death"]
+      "randomNext": [
+        "cat-tnr",
+        "cat-death"
+      ]
     },
     "cat-tnr": {
       "title": "你受傷後被捕，接受了 TNR",
       "choices": [
-        { "label": "右轉", "next": "cat-campus" },
-        { "label": "左轉", "next": "cat-adopted" }
+        {
+          "label": "右轉",
+          "next": "cat-campus"
+        },
+        {
+          "label": "左轉",
+          "next": "cat-adopted"
+        }
       ]
-    },
-    "cat-star": {
-      "title": "你成了校園明星",
-      "score": 3
     },
     "cat-kittens": {
       "title": "你和同伴一起生活，也反覆懷孕",
@@ -51,7 +86,7 @@
     },
     "cat-death": {
       "title": "你在山下遭野狗咬死",
-      "score": null
+      "score": 0
     },
     "cat-campus": {
       "title": "你回到政大繼續生活",
@@ -59,7 +94,33 @@
     },
     "cat-adopted": {
       "title": "你被領養，成了一隻家貓",
-      "score": 5
+      "score": 6
+    },
+    "cat-star": {
+      "title": "你成了校園明星奇奇",
+      "text": "「奇奇！」下課鐘聲一響，同學們就圍到窗邊叫你的名字。有人拿出手機，也有人拆開了手上的零食。",
+      "choices": [
+        {
+          "label": "看看後來發生了什麼",
+          "next": "cat-star-outcome"
+        }
+      ]
+    },
+    "cat-star-outcome": {
+      "randomNext": [
+        "cat-star-heavy",
+        "cat-star-poison"
+      ]
+    },
+    "cat-star-heavy": {
+      "title": "校園明星・變超胖",
+      "text": "每堂課下課都有人帶來點心。以前一躍就上的窗台，現在得先踩著椅子才能上去。",
+      "score": 3
+    },
+    "cat-star-poison": {
+      "title": "校園明星・被投毒死亡",
+      "text": "有人在食物裡下了毒，你沒能活下來。從那天起，同學們經過窗邊，再也看不到曬太陽的奇奇了。",
+      "score": 1
     }
   }
 }

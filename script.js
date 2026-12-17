@@ -5,13 +5,14 @@ const pick = list => list[Math.floor(Math.random() * list.length)];
 const storageKey = 'nccu-animal-dex.endings.v1';
 const collected = new Set();
 let games;
+let currentEnding = null;
 
 function readAlbum() {
   try {
     const ids = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (Array.isArray(ids)) ids.forEach(id => collected.add(id));
   } catch {
-    select('#notice').textContent = '無法讀取圖鑑，請確認瀏覽器允許儲存資料。';
+    select('#notice').textContent = '無法讀取收藏冊，請確認瀏覽器允許儲存資料。';
   }
 }
 
@@ -22,7 +23,7 @@ function collect(id) {
   try {
     localStorage.setItem(storageKey, JSON.stringify([...collected]));
   } catch {
-    select('#notice').textContent = '目前只能暫存圖鑑，關閉或重新整理頁面後可能會失去這次的收藏。';
+    select('#notice').textContent = '目前只能暫存收藏冊，關閉或重新整理頁面後可能會失去這次的收藏。';
   }
   return fresh;
 }
@@ -48,7 +49,7 @@ async function loadAndRun(action) {
   try {
     if (!games) {
       const entries = await Promise.all(routes.map(async key => {
-        const response = await fetch('./data/' + key + '.json');
+        const response = await fetch('./data/' + key + '.json?v=scores-4');
         if (!response.ok) throw new Error(key);
         return [key, await response.json()];
       }));
@@ -85,14 +86,17 @@ function buttonFor(label, action, style = '') {
 }
 
 function start() {
+  currentEnding = null;
   const route = pick(routes);
   const game = games[route];
   let identity;
   function showScene(id) {
     const scene = game.scenes[id];
     if (scene.randomNext) return showScene(pick(scene.randomNext));
+    const enrolled = !identity;
     identity ??= identityFor(route, id);
-    const {species, name} = identity;
+    const {species} = identity;
+    const name = studentNames[id] ?? identity.name;
     select('#play .picture').innerHTML = illustrate(id, species);
     select('#title').textContent = scene.title;
     select('#story').textContent = scene.text ?? '';
@@ -100,27 +104,90 @@ function start() {
     const choices = select('#choices');
     choices.replaceChildren();
     if (scene.choices) {
-      select('#chapter').textContent = name;
+      select('#chapter').textContent = (enrolled ? '新生報到' : '校園生活') + ' ・ ' + name;
       for (const choice of scene.choices) {
         const style = scene.choices.length === 1 ? 'primary forward' : 'forward';
         choices.append(buttonFor(choice.label, () => showScene(choice.next), style));
       }
     } else {
-      const fresh = collect(species + '/' + id);
-      select('#chapter').textContent = name + (fresh ? ' ・ 新結局已收錄' : ' ・ 已收藏');
-      choices.append(buttonFor('查看結局圖鑑', showAlbum, 'primary forward'), buttonFor('再玩一次', goHome));
+      currentEnding = species + '/' + id;
+      const fresh = collect(currentEnding);
+      select('#chapter').textContent = name + (fresh ? ' ・ 獲得新學生證' : ' ・ 已收藏');
+      choices.append(buttonFor('查看學生證收藏冊', showAlbum, 'primary forward'), buttonFor('再玩一次', goHome));
     }
     screenFor('play');
   }
   showScene(game.start);
 }
 
-function showDetail(id, identity, scene) {
+const studentNames = {
+  'cat-adopted': '小花', 'dog-adopted': '小胖',
+  'cat-star': '奇奇', 'dog-campus-star': '旺旺',
+  'cat-star-heavy': '奇奇', 'cat-star-poison': '奇奇',
+  'dog-campus-star-heavy': '旺旺', 'dog-campus-star-poison': '旺旺'
+};
+
+const profiles = {
+  'cat-star-heavy': '每節下課都有人加菜，圓滾滾的校園明星跳不上窗台了。',
+  'cat-star-poison': '奇奇遭人投毒身亡，留下空蕩蕩的窗台。',
+  'cat-kittens': '和同伴住在山上，一胎接著一胎，總在忙著照顧小貓。',
+  'cat-death': '最後一次走下山時，遇上了追趕牠的野狗，沒能逃走。',
+  'cat-campus': '絕育後回到了校園，又能在熟悉的窗台上曬太陽。',
+  'cat-adopted': '從景美溪走進新家，終於有了一張自己的小床。',
+  'dog-adopted': '被救起後有了新家，每天都在門邊等家人回來。',
+  'dog-poisoned': '在溪邊翻到一隻雞腿，卻沒能撐過這次食物中毒。',
+  'dog-puppies': '在景美溪邊生下小狗，仍得每天出門覓食。',
+  'dog-pack': '加入狗群後，因狗群咬傷人而被捕，最後遭到安樂死。',
+  'dog-survive': '在校園附近過日子，每天為下一餐和過夜的地方奔走。',
+  'dog-queen': '加入狗后放養的狗群，吃飽後常在景美溪畔成群追人。',
+  'dog-campus-star-heavy': '同學每天輪流加菜，校園明星胖到爬半個坡就要休息。',
+  'dog-campus-star-poison': '校園明星在校門口遭人投毒，幸好有同學陪牠送醫。',
+  'wildlife-family': '搬到新的棲地，在那裡找到伴侶，一起養育下一代。',
+  'wildlife-long-life': '活過了平均壽命，年老時還常在熟悉的地方散步。',
+  'wildlife-death': '離開藏身處後被流浪狗追上，沒能躲過這次追逐。'
+};
+
+function albumTitle(id, scene) {
+  return id === 'cat-star-poison' || id === 'dog-campus-star-poison'
+    ? '成為校園明星，卻被投毒' : scene.title;
+}
+
+function showDetail(id, identity, scene, number) {
   select('#detail .picture').innerHTML = illustrate(id, identity.species);
-  select('#detail small').textContent = [identity.name, scoreText(scene)].filter(Boolean).join(' ・ ');
-  select('#detailTitle').textContent = scene.title;
-  select('#detail p').textContent = scene.text ?? '';
+  select('#studentName').textContent = studentNames[id] ?? identity.name;
+  select('#studentSpecies').parentElement.hidden = !studentNames[id];
+  select('#studentSpecies').textContent = identity.name;
+  select('#studentNumber').textContent = number;
+  select('#studentScore').textContent = scoreText(scene);
+  select('#detailTitle').textContent = albumTitle(id, scene);
+  select('#detail p').textContent = scene.text || profiles[id];
   select('#detail').showModal();
+}
+
+function studentCard(id, identity, scene, number) {
+  const card = buttonFor('', () => showDetail(id, identity, scene, number), 'card');
+  if (currentEnding === identity.species + '/' + id) card.classList.add('current');
+  card.innerHTML = illustrate(id, identity.species);
+  const tags = document.createElement('span');
+  tags.className = 'card-tags';
+  if (typeof scene.score === 'number') {
+    const score = document.createElement('span');
+    score.className = 'score-tag';
+    score.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C9 19 1 14 1 8C1 2 8 0 12 6C16 0 23 2 23 8C23 14 15 20 12 22Z"/></svg>';
+    score.append(String(scene.score));
+    score.title = scoreText(scene);
+    tags.append(score);
+  }
+  const tag = document.createElement('span');
+  tag.className = 'species-tag';
+  tag.textContent = studentNames[id] ?? identity.name;
+  tags.append(tag);
+  card.setAttribute('aria-label', [tag.textContent, scoreText(scene), albumTitle(id, scene)].filter(Boolean).join('，'));
+  const label = document.createElement('span');
+  label.textContent = albumTitle(id, scene);
+  card.prepend(tags);
+  card.append(label);
+  return card;
 }
 
 function showAlbum() {
@@ -143,28 +210,7 @@ function showAlbum() {
         total++;
         if (collected.has(identity.species + '/' + id)) {
           found++;
-          const card = buttonFor('', () => showDetail(id, identity, scene), 'card');
-          card.innerHTML = illustrate(id, identity.species);
-          const tags = document.createElement('span');
-          tags.className = 'card-tags';
-          if (typeof scene.score === 'number') {
-            const score = document.createElement('span');
-            score.className = 'score-tag';
-            score.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C9 19 1 14 1 8C1 2 8 0 12 6C16 0 23 2 23 8C23 14 15 20 12 22Z"/></svg>';
-            score.append(String(scene.score));
-            score.title = scoreText(scene);
-            tags.append(score);
-          }
-          const tag = document.createElement('span');
-          tag.className = 'species-tag';
-          tag.textContent = identity.name;
-          tags.append(tag);
-          card.setAttribute('aria-label', [identity.name, scoreText(scene), scene.title].filter(Boolean).join('，'));
-          const label = document.createElement('span');
-          label.textContent = scene.title;
-          card.prepend(tags);
-          card.append(label);
-          grid.prepend(card);
+          grid.prepend(studentCard(id, identity, scene, 'Z' + String(total).padStart(3, '0')));
         } else {
           const locked = document.createElement('div');
           locked.className = 'locked';

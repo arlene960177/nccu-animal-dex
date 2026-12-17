@@ -70,17 +70,17 @@
     },
     "wildlife-family": {
       "title": "你找到伴侶，順利繁衍後代",
-      "score": null
+      "score": 6
     },
     "wildlife-long-life": {
       "title": "你活過了平均壽命",
       "text": "直到年老，你還能在熟悉的地方活動。",
-      "score": null
+      "score": 3
     },
     "wildlife-death": {
       "title": "你被流浪狗追上了",
       "text": "你沒能逃過這次追逐。",
-      "score": null
+      "score": 0
     }
   }
 }

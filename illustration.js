@@ -77,7 +77,17 @@ function illustrate(scene, species) {
   const campus = meadow+g(school,172,131,.94)+g(tree,290,134,.7);
   // Paint a wider white silhouette behind each cover animal.
   const sticker = (figure, width = 9) => `<g class="sticker-edge" stroke-width="${width}">${figure}</g>${figure}`;
+  const roundBody = path('M-28 -3C-72 -6 -58 -61 -13 -58C24 -55 39 -9 19 -3Q12 1 7 -7Q-9 -3 -28 -3Z',paper);
+  const plump = animals[species]?.replace(body,roundBody);
+  const rescue = pen('M239 48h14v15h15v14h-15v15h-14V77h-15V63h15Z');
   const art = {
+    'cat-star':()=>campus+animal(180,174,1.2)+sparkle,
+    'cat-star-heavy':()=>campus+g(plump,180,172,1.25)+g(bowl,251,176,.8)+g(fish,252,155,.75),
+    'dog-campus-star-heavy':()=>meadow+g(plump,180,172,1.38)+g(bowl,75,173,.68)+g(bowl,260,173,.9)+g(heart,106,58),
+    'cat-star-poison':()=>meadow+g(school,90,132,.54)+g(angel,30,-12)+g(bowl,210,172,.76)+g(flower,252,171),
+    'dog-campus-star-poison':()=>base+g(school,95,122,.57)+animal(171,170,1.05,true)+rescue+g(bowl,90,174,.67),
+    'dog-queen':()=>creek+g(bowl,65,174,.7)+animal(111,141,.65)+animal(191,160,1.05,false,12)+animal(272,163,.69)+g(speed,103,89)+path('M160 45L154 24L171 34L180 14L190 34L208 23L202 45Z',ochre),
+
     cover:()=>g(moon,64,52,1.15).replaceAll(blue,paper)
       + (meadow+g(star,45,98)+g(star,304,107,.8)+g(star,159,46,.65)
         + g(star,289,47)+g(star,99,30,.5)+g(star,258,21,.45)
@@ -92,7 +102,6 @@ function illustrate(scene, species) {
     'cat-travel':()=>creek+animal(109,170,.78)+animal(217,161,1)+g(speed,66,126),
     'cat-location':()=>hills+base+g(sign,216,169)+animal(130,172,.86)+g(question,-40,-7),
     'cat-tnr':()=>base+animal(179,172,1.34)+path('M160 129l12 13l-7 7l-12 -13Z',paper)+pen('M253 55h12v13h13v12h-13v13h-12V80h-13V68h13Z'),
-    'cat-star':()=>campus+animal(180,174,1.2)+sparkle,
     'cat-kittens':()=>meadow+animal(130,171,1.25)+animal(214,173,.55,true)+animal(264,172,.4,true)+g(heart,210,85),
     'cat-death':()=>hills+meadow+angel+g(flower,165,172)+g(flower,192,173,.8),
     'cat-campus':()=>campus+animal(91,172,.86)+g(flower,248,172),
