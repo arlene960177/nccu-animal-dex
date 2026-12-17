@@ -22,7 +22,11 @@
       "text": "散步時，一輛車嚇得你拔腿就跑。等你停下來，已經找不到主人了。",
       "choices": [
         {
-          "label": "繼續",
+          "label": "回到走散的地方等主人",
+          "next": "dog-reunited"
+        },
+        {
+          "label": "先去找吃的",
           "next": "dog-choice"
         }
       ]
@@ -96,6 +100,7 @@
     "dog-downhill": {
       "randomNext": [
         "dog-chased",
+        "dog-pack",
         "dog-campus-outcome"
       ]
     },
@@ -112,7 +117,6 @@
     "dog-river": {
       "randomNext": [
         "dog-puppies",
-        "dog-pack",
         "dog-queen"
       ]
     },
@@ -167,14 +171,19 @@
       ]
     },
     "dog-campus-star-heavy": {
-      "title": "校園明星・變超胖",
+      "title": "你成為一隻胖嘟嘟的校園明星",
       "text": "早餐吃了三次，午餐又有四份。以前你總跑在校車前頭，現在走到半坡就想趴下來。",
       "score": 4
     },
     "dog-campus-star-poison": {
-      "title": "校園明星・被投毒",
+      "title": "你成為校園明星，卻被投毒",
       "text": "有人在你常休息的校門口投毒。你吃下食物後倒在路邊，路過的同學陪你趕往醫院。",
       "score": 1
+    },
+    "dog-reunited": {
+      "title": "你終於等到了那個熟悉的身影",
+      "text": "你在走散的路口等了好久。天快黑時，遠處終於有人喊了你的名字。你一頭撲進主人懷裡，尾巴搖得整個屁股都跟著晃。主人替你繫好牽繩，輕輕說了聲：「走，我們回家。」",
+      "score": 6
     }
   }
 }

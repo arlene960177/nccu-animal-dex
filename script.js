@@ -43,18 +43,17 @@ function screenFor(id) {
 }
 
 async function loadAndRun(action) {
-  const triggers = [select('#start'), select('#book')];
+  const triggers = document.querySelectorAll('#start, #book, #choices button, #back');
   triggers.forEach(button => button.disabled = true);
   select('#notice').textContent = '';
   try {
-    if (!games) {
-      const entries = await Promise.all(routes.map(async key => {
-        const response = await fetch('./data/' + key + '.json?v=scores-4');
-        if (!response.ok) throw new Error(key);
-        return [key, await response.json()];
-      }));
-      games = Object.fromEntries(entries);
-    }
+    // Refresh titles when opening the album or starting a new story.
+    const entries = await Promise.all(routes.map(async key => {
+      const response = await fetch('./data/' + key + '.json', {cache: 'no-store'});
+      if (!response.ok) throw new Error(key);
+      return [key, await response.json()];
+    }));
+    games = Object.fromEntries(entries);
   } catch {
     select('#notice').textContent = location.protocol === 'file:'
       ? '請透過本機網頁伺服器開啟遊戲。' : '無法載入故事，請再試一次。';
@@ -69,8 +68,14 @@ function identityFor(route, id) {
   if (route !== 'wildlife') return {species:route, name:names[route]};
   return {
     species:id.slice(route.length + 1),
-    name:games[route].scenes[id].title.replace(/^你是一隻/, '')
+    name:games[route].scenes[id].title.replace(/^你是一[隻條]/, '')
   };
+}
+
+// Resolve the same species-specific copy for play, album and student ID.
+function sceneFor(scene, species) {
+  const variant = scene.variants?.[species];
+  return variant ? {...scene, ...variant} : scene;
 }
 
 function scoreText(scene) {
@@ -91,7 +96,7 @@ function start() {
   const game = games[route];
   let identity;
   function showScene(id) {
-    const scene = game.scenes[id];
+    const scene = sceneFor(game.scenes[id], identity?.species);
     if (scene.randomNext) return showScene(pick(scene.randomNext));
     const enrolled = !identity;
     identity ??= identityFor(route, id);
@@ -113,7 +118,7 @@ function start() {
       currentEnding = species + '/' + id;
       const fresh = collect(currentEnding);
       select('#chapter').textContent = name + (fresh ? ' ・ 獲得新學生證' : ' ・ 已收藏');
-      choices.append(buttonFor('查看學生證收藏冊', showAlbum, 'primary forward'), buttonFor('再玩一次', goHome));
+      choices.append(buttonFor('查看學生證收藏冊', () => loadAndRun(showAlbum), 'primary forward'), buttonFor('再玩一次', goHome));
     }
     screenFor('play');
   }
@@ -121,7 +126,7 @@ function start() {
 }
 
 const studentNames = {
-  'cat-adopted': '小花', 'dog-adopted': '小胖',
+  'cat-campus': '老闆娘', 'cat-adopted': '小花', 'dog-adopted': '小胖',
   'cat-star': '奇奇', 'dog-campus-star': '旺旺',
   'cat-star-heavy': '奇奇', 'cat-star-poison': '奇奇',
   'dog-campus-star-heavy': '旺旺', 'dog-campus-star-poison': '旺旺'
@@ -132,7 +137,6 @@ const profiles = {
   'cat-star-poison': '奇奇遭人投毒身亡，留下空蕩蕩的窗台。',
   'cat-kittens': '和同伴住在山上，一胎接著一胎，總在忙著照顧小貓。',
   'cat-death': '最後一次走下山時，遇上了追趕牠的野狗，沒能逃走。',
-  'cat-campus': '絕育後回到了校園，又能在熟悉的窗台上曬太陽。',
   'cat-adopted': '從景美溪走進新家，終於有了一張自己的小床。',
   'dog-adopted': '被救起後有了新家，每天都在門邊等家人回來。',
   'dog-poisoned': '在溪邊翻到一隻雞腿，卻沒能撐過這次食物中毒。',
@@ -141,15 +145,11 @@ const profiles = {
   'dog-survive': '在校園附近過日子，每天為下一餐和過夜的地方奔走。',
   'dog-queen': '加入狗后放養的狗群，吃飽後常在景美溪畔成群追人。',
   'dog-campus-star-heavy': '同學每天輪流加菜，校園明星胖到爬半個坡就要休息。',
-  'dog-campus-star-poison': '校園明星在校門口遭人投毒，幸好有同學陪牠送醫。',
-  'wildlife-family': '搬到新的棲地，在那裡找到伴侶，一起養育下一代。',
-  'wildlife-long-life': '活過了平均壽命，年老時還常在熟悉的地方散步。',
-  'wildlife-death': '離開藏身處後被流浪狗追上，沒能躲過這次追逐。'
+  'dog-campus-star-poison': '校園明星在校門口遭人投毒，幸好有同學陪牠送醫。'
 };
 
 function albumTitle(id, scene) {
-  return id === 'cat-star-poison' || id === 'dog-campus-star-poison'
-    ? '成為校園明星，卻被投毒' : scene.title;
+  return scene.title;
 }
 
 function showDetail(id, identity, scene, number) {
@@ -210,7 +210,7 @@ function showAlbum() {
         total++;
         if (collected.has(identity.species + '/' + id)) {
           found++;
-          grid.prepend(studentCard(id, identity, scene, 'Z' + String(total).padStart(3, '0')));
+          grid.prepend(studentCard(id, identity, sceneFor(scene, identity.species), 'Z' + String(total).padStart(3, '0')));
         } else {
           const locked = document.createElement('div');
           locked.className = 'locked';

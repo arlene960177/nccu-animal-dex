@@ -46,10 +46,14 @@ function illustrate(scene, species) {
     +dot(24,-56,3,paper)+path('M36 -54L51 -48L36 -46Z',ochre);
   const fluffy = path('M-14 -9C-84 1 -87 -90 -53 -93C-15 -99 -22 -48 -42 -64Q-56 -74 -50 -57Q-48 -35 -18 -39Z',paper)
     +path('M-57 -80Q-70 -58 -55 -39');
-  const squirrel = fluffy+body+path('M-7 -56L-6 -75Q-1 -83 7 -69Q31 -73 39 -50Q30 -27 0 -37',paper)
-    +dot(17,-56,3)+dot(38,-50,3)+path('M0 -29L13 -24L17 -30')+dot(19,-30,6,ochre);
+  const mongoose = path('M-30 -29Q-59 -20 -80 -36Q-77 -11 -32 -15L-29 -4L-17 -3L-20 -15L9 -15L12 -3H24L20 -20L34 -26L54 -38L34 -46Q26 -57 18 -51Q12 -62 7 -52L6 -44C-22 -55 -33 -42 -30 -29Z',paper)
+    +path('M20 -50Q17 -40 26 -40M-22 -35L-18 -39M-13 -34L-9 -38M-5 -33L-1 -37')
+    +dot(34,-40,2.8)+dot(53,-38,3)+path('M18 -31Q32 -28 42 -35Q34 -21 22 -23Z','white');
+  const snake = path('M-57 -19Q-47 0 -15 -4C17 0 39 -12 21 -35Q10 -48 28 -49C60 -48 55 -77 25 -71C-1 -70 -10 -45 4 -25Q14 -12 -21 -20Q-38 -25 -45 -15Z',paper)
+    +path('M-44 -15Q-35 -10 -17 -12M1 -48L12 -43M2 -37L14 -34M8 -26L19 -25M12 -15L22 -18')
+    +dot(34,-62,3)+pen('M44 -55L55 -52L62 -55M55 -52L60 -47');
   const animals = {
-    cat,dog,magpie:bird,squirrel,
+    cat,dog,magpie:bird,mongoose,snake,
     pangolin:path('M-80 -3Q-49 -9 -30 -41Q8 -80 49 -19L31 -17L20 -23L18 -5H6L3 -17L-16 -12L-18 -2H-30L-29 -9Z',paper)
       +path('M-35 -33l9 8l8 -10l11 7l8 -10l8 6l8 -10M-25 -45l10 5l9 -10l8 6l6 -8M-13 -23l9 3l6 -7M16 -27L23 -36')+dot(30,-27,2.5),
     civet:tail+body+path('M-10 -57Q-22 -81 3 -70L21 -70Q42 -84 36 -57Q37 -41 14 -33Q-8 -38 -10 -57Z',paper)
@@ -80,6 +84,62 @@ function illustrate(scene, species) {
   const roundBody = path('M-28 -3C-72 -6 -58 -61 -13 -58C24 -55 39 -9 19 -3Q12 1 7 -7Q-9 -3 -28 -3Z',paper);
   const plump = animals[species]?.replace(body,roundBody);
   const rescue = pen('M239 48h14v15h15v14h-15v15h-14V77h-15V63h15Z');
+  const streetCar = path('M45 155V130Q45 119 61 117L82 86Q88 77 106 77H145Q159 77 168 89L186 113L211 119Q224 122 224 138V155Z',paper)
+    + path('M76 114L93 90H120V113ZM133 90H151L171 113H133Z',blue)
+    + path('M128 120V149M140 127H151M47 130H56V139H46M222 132H208V141H223')
+    + dot(83,155,17)+dot(83,155,7,paper)+dot(187,155,17)+dot(187,155,7,paper);
+  const shop = path('M247 139V65H315V139ZM260 139V90H285V139M293 91H307V112H293Z',paper)
+    + path('M239 65L249 43H313L323 65Q316 81 302 65Q292 81 281 65Q270 81 260 65Q248 81 239 65Z',paper)
+    + pen('M260 64L266 44M281 64V44M302 64L296 44')+dot(278,117,2);
+  const student = path('M-15 0L-13 -30Q-3 -40 9 -31L18 -23L35 -34L42 -33L37 -26L17 -12L11 -17L14 0Z',paper)
+    +path('M-15 -51C-19 -77 17 -71 16 -51Q25 -29 0 -31Q-16 -31 -15 -51Z',paper)
+    +path('M-15 -39Q-24 -55 -12 -66Q8 -82 19 -57L4 -60L0 -53L-5 -56L-10 -40Z',ink)
+    +dot(9,-49,2)+path('M9 -39L13 -40M-7 -30L-5 -2', 'none',blue);
+  const bin = path('M-25 -78H25L20 0H-20ZM-30 -78V-86H30V-78ZM-9 -86V-92H9V-86',paper)
+    +pen('M-12 -62L-9 -14M0 -62V-14M12 -62L9 -14')+dot(-15,0,4)+dot(15,0,4);
+  const temple = path('M-71 0H71V-72H-71ZM-24 0V-50H24V0M0 -50V0M-44 0V-64M44 0V-64',paper)
+    +path('M-93 -88Q-57 -69 -11 -108L0 -117L11 -108Q57 -69 93 -88Q77 -61 56 -63H-56Q-77 -61 -93 -88Z',paper)
+    +pen('M-88 -84Q0 -55 88 -84M-17 -103L-30 -83M17 -103L30 -83M0 -110V-81')
+    +path('M-77 -66V-50M77 -66V-50M-77 -36V-29M77 -36V-29')
+    +dot(-77,-44,9,ochre)+dot(77,-44,9,ochre)+path('M-26 -77H26V-58H-26Z',blue)
+    +'<text x="0" y="-63" text-anchor="middle" font-size="14" fill="#fff5e3">指南宮</text>';
+  const bus = path('M65 156V94Q65 80 80 80H235Q250 80 250 97V156Z',paper)
+    +path('M66 130H249V142H66Z',blue,blue)
+    +path('M78 93H109V120H78ZM118 93H150V120H118ZM159 93H185V120H159ZM197 155V93H221V155M232 93H249V120H232Z')
+    +dot(99,158,14)+dot(99,158,6,paper)+dot(204,158,14)+dot(204,158,6,paper)
+    +path('M282 172V79M267 172H297M267 98H297V139H267Z',paper)
+    +dot(282,68,21,blue)+path('M273 75V60H291V75ZM273 69H291M276 75V78M288 75V78','none',paper)
+    +pen('M274 109H290M274 118H286M274 127H290');
+  const diploma = path('M-30 -73H30V0H-30Z',paper)+pen('M-19 -59H19M-16 -47H16M-19 -36H19')
+    +path('M5 -17L0 -2L10 -6L17 0L19 -18Z',blue)+dot(12,-19,10,ochre);
+  const seniorScenes = {
+    eagle:()=>base+bus+animal(150,84,.78)+g(student,325,172,.66,true),
+    'flying-squirrel':()=>meadow+animal(162,177,1.18)+g(diploma,243,174,1,false,9)
+      +path('M145 87V71H193V87Q166 97 145 87ZM123 69L166 49L213 69L165 83Z',blue)
+      +path('M210 70V95')+dot(210,96,4,ochre)+g(star,86,50)+g(star,272,74),
+    muntjac:()=>base+g(student,67,172,1.24)+g(student,119,171,.97)+animal(236,173,1.24,true)
+      +pen('M133 58L149 70M151 43L158 61M177 41V57'),
+    magpie:()=>branch+animal(160,153,1.2)
+      +path('M162 72L150 43L174 54L184 27L198 53L220 37L210 71Z',ochre)
+      +dot(185,59,5,blue)+g(star,102,60)+g(star,246,55,.8),
+    civet:()=>woods+g(moon,247,39)+animal(168,174,1.26)
+      +path('M152 78Q128 48 183 44Q235 50 215 79L215 90H152Z',blue)
+      +path('M157 81H216Q244 98 206 94L167 89Z',ink)
+      +path('M179 56H195Q196 71 187 74Q178 70 179 56Z',ochre),
+    pangolin:()=>meadow+path('M36 172Q37 135 65 134L189 134Q200 154 193 172Z',paper)+animal(161,139,1.5)
+      +path('M196 112Q212 101 229 111Q216 113 232 134L223 129Q230 148 213 165L210 150L202 160Q202 133 196 112Z','white')
+      +path('M204 118Q206 138 211 143M216 128L216 140')+g(flower,100,171)+g(heart,232,67),
+    mongoose:()=>base+g(bin,257,171,1.25)+animal(146,173,1.13)+pen('M194 92L208 76M207 99L221 92')+g(grass,64,170),
+    snake:()=>base+g(temple,218,144,1.05)+g(student,87,166,1.18)+animal(151,185,.89)+g(star,94,52)
+  };
+  function wildlifeDeath() {
+    if (species === 'snake') {
+      return meadow+g(student,101,172,1.14)+pen('M66 83L56 66M78 75L74 52')
+        +g(angel,48,-27,.94)+animal(236,172,.7)+g(flower,286,172,.9);
+    }
+    const hunter = ['eagle','magpie','flying-squirrel'].includes(species) ? cat : dog;
+    return base+g(hunter,83,173,.78)+g(angel,45,-14)+animal(226,172,.56)+g(flower,287,171);
+  }
   const art = {
     'cat-star':()=>campus+animal(180,174,1.2)+sparkle,
     'cat-star-heavy':()=>campus+g(plump,180,172,1.25)+g(bowl,251,176,.8)+g(fish,252,155,.75),
@@ -96,7 +156,7 @@ function illustrate(scene, species) {
     cat:()=>meadow+g(cat,182,173,1.58)+g(star,90,88)+g(star,267,105,.7),
     dog:()=>meadow+g(dog,181,172,1.52)+pen('M257 77l7 -12M265 87l18 -6')+g(fish,266,158,.72),
     wildlife:()=>branch+g(bird,178,148,1.48)+g(star,95,80)+pen('M249 82V56L267 50V73')+dot(244,82,5,blue)+dot(262,73,5,blue),
-    'cat-start':()=>creek+animal(167,173,1.15)+path('M227 169v-32h46v32ZM227 137l-10 -13h43l13 13'),
+    'cat-start':()=>creek+animal(144,173,1.14)+animal(220,176,.53,true)+g(heart,199,94,.75),
     'cat-meet':()=>base+animal(106,171,1.13)+animal(250,172,1,true)+g(heart,179,94,.8),
     'cat-hunt':()=>meadow+animal(132,156,1,false,22)+g(speed,68,96)+g(fish,246,137,1.1,false,-16),
     'cat-travel':()=>creek+animal(109,170,.78)+animal(217,161,1)+g(speed,66,126),
@@ -104,7 +164,9 @@ function illustrate(scene, species) {
     'cat-tnr':()=>base+animal(179,172,1.34)+path('M160 129l12 13l-7 7l-12 -13Z',paper)+pen('M253 55h12v13h13v12h-13v13h-12V80h-13V68h13Z'),
     'cat-kittens':()=>meadow+animal(130,171,1.25)+animal(214,173,.55,true)+animal(264,172,.4,true)+g(heart,210,85),
     'cat-death':()=>hills+meadow+angel+g(flower,165,172)+g(flower,192,173,.8),
-    'cat-campus':()=>campus+animal(91,172,.86)+g(flower,248,172),
+    'cat-campus':()=>base+shop+streetCar+animal(285,173,.82,true)
+      +pen('M207 94L213 73M220 101L235 87M228 111L242 109')
+      +path('M36 191H90M130 191H186M226 191H282'),
     'cat-adopted':()=>home+animal(208,174,1.14,true)+g(bowl,133,176,.73)+g(heart,193,55),
     'dog-born-stray':()=>base+animal(89,170)+animal(180,172,.57)+animal(267,171,1.18,true)+g(bowl,120,181,.7),
     'dog-lost':()=>base+path('M38 114V94L55 88L75 63H126L146 89L163 99V114ZM74 87L87 70H119L130 87Z',paper)+dot(68,115,10)+dot(138,115,10)+animal(232,173,1.07)+g(speed,184,137),
@@ -114,13 +176,15 @@ function illustrate(scene, species) {
     'dog-location':()=>hills+river+base+g(sign,137,173,1.21)+animal(233,171,.93,true),
     'dog-tnr':()=>hills+meadow+animal(141,172,1.09)+path('M319 54L251 91Q218 83 207 108L248 115L325 91',paper)+g(heart,198,64,.7),
     'dog-chased':()=>base+animal(232,152,1,false,19)+g(speed,167,107)+path('M105 88l11 -7l12 12l-11 6ZM68 60L99 80M92 111l-15 9l20 7Z',ink),
+    'dog-reunited':()=>meadow+animal(150,174,1.15)+path('M319 54L251 91Q218 83 207 108L248 115L325 91',paper)+g(heart,192,64)+g(heart,162,47,.6),
     'dog-adopted':()=>home+animal(219,171,1.2,true)+g(heart,175,68)+g(heart,203,45,.55),
     'dog-poisoned':()=>base+angel+g(bowl,182,172,.9)+g(flower,234,171),
     'dog-puppies':()=>creek+animal(218,172,1.21,true)+animal(96,174,.5)+animal(146,175,.43),
     'dog-pack':()=>base+animal(86,174,.73)+animal(276,174,.73,true)+angel,
     'dog-survive':()=>campus+animal(219,173,.93,true)+food,
     'dog-campus-star':()=>meadow+animal(180,173,1.4)+sparkle+g(heart,80,108)+g(heart,282,120,.63),
-    'wildlife-squirrel':()=>branch+animal(186,151,1.18)+g(grass,108,166),
+    'wildlife-mongoose':()=>creek+animal(165,172,1.28)+g(fish,255,145,.7),
+    'wildlife-snake':()=>woods+animal(175,173,1.36)+g(star,218,50),
     'wildlife-pangolin':()=>g(moon,243,60)+g(star,125,60,.65)+path('M36 104Q147 142 325 178')+animal(192,151,1.36,false,12),
     'wildlife-magpie':()=>branch+animal(163,155,1.29)+g(tree,280,142,.61)+g(star,238,61),
     'wildlife-civet':()=>woods+animal(181,172,1.12)+g(moon,228,46),
@@ -131,8 +195,8 @@ function illustrate(scene, species) {
     'wildlife-food':()=>meadow+animal(114,172,.84)+food+g(dog,251,170,1,true),
     'wildlife-move':()=>base+g(school,103,131,.62)+g(cat,111,154,.58)+animal(256,171,.9)+pen('M198 62h48l-8 -8M246 62l-8 8'),
     'wildlife-family':()=>meadow+animal(111,172,.9)+animal(250,172,.9,true)+animal(183,182,.4)+g(heart,180,70,1.24),
-    'wildlife-long-life':()=>creek+animal(181,173,1.08)+g(flower,114,172)+g(flower,251,172)+g(star,229,55),
-    'wildlife-death':()=>base+g(dog,83,173,.68)+g(angel,45,-14)+animal(226,172,.56)+g(flower,287,171)
+    'wildlife-long-life':seniorScenes[species],
+    'wildlife-death':wildlifeDeath
   };
   return `<svg viewBox="0 0 360 220" aria-hidden="true" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">${art[scene]()}</svg>`;
 }

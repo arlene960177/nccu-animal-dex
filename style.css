@@ -72,7 +72,7 @@ article {padding:12px}
 #album {max-width:900px; margin:auto}
 #album h2 {margin:38px 0 17px; text-align:left}
 #count {margin-top:12px}
-.grid {display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.grid {display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; gap:20px}
 .locked,.card {display:flex; flex-direction:column; justify-content:center; font-size:17px; padding:12px; gap:0}
 .locked {position:relative; isolation:isolate; color:#746957; min-height:138px}
 .locked::after {content:"?"; order:-1; font-size:40px}
