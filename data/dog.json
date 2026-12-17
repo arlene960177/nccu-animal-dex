@@ -4,6 +4,14 @@
     "dog-start": {
       "randomNext": [
         "dog-born-stray",
+        "dog-born-stray",
+        "dog-born-stray",
+        "dog-born-stray",
+        "dog-born-stray",
+        "dog-born-stray",
+        "dog-born-stray",
+        "dog-lost",
+        "dog-lost",
         "dog-lost"
       ]
     },
@@ -135,19 +143,19 @@
       "score": 1
     },
     "dog-puppies": {
-      "title": "你在景美溪生下小狗",
+      "title": "你組建了自己的流浪小家庭",
       "text": "小狗有的死去，有的離開。你仍得繼續在溪邊找食物。",
       "score": 1
     },
     "dog-pack": {
-      "title": "你加入了附近的狗群",
+      "title": "你加入了狗狗幫派",
       "text": "狗群咬傷人後，你被捕獲，最後遭到安樂死。",
       "score": 2
     },
     "dog-survive": {
-      "title": "你繼續在校園附近生活",
+      "title": "你成為永遠岩壁的政大生",
       "text": "每天你還是要自己找食物和可以休息的地方。",
-      "score": 4
+      "score": 3
     },
     "dog-campus-star": {
       "title": "你成了校園明星旺旺",
